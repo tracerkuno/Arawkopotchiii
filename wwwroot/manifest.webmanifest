@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Arawkopotchi \u2014 Tamagotchi-style Pet Game",
+  "short_name": "Arawkopotchi",
+  "description": "Adopt Mochi, feed, play, clean and care for your pixel pet.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#211338",
+  "theme_color": "#211338",
+  "icons": [
+    {
+      "src": "/assets/icons/arawkopotchi-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/arawkopotchi-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+:root{--night:#1b1230;--panel:#302044;--panel2:#402a5d;--line:#9a69c5;--pink:#ff8bd0;--lav:#c49aff;--cream:#fff1dc;--muted:#c8b8dc;--cyan:#72dfff;--green:#75e8a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#55336d 0,#241735 45%,#170f27 100%);color:var(--cream);font-family:Nunito,Arial,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.topbar{height:82px;padding:10px clamp(14px,3vw,48px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#26183c,#38224d,#241735);border-bottom:3px solid #8054a8;box-shadow:0 5px 24px #0b0713;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}.brand-paw{font-size:42px;color:var(--pink);text-shadow:0 0 12px #ff8bd0}.brand strong{display:block;font:clamp(16px,2vw,25px) 'Press Start 2P',monospace;color:#ffd0f0;text-shadow:3px 3px #8e48b6}.brand-cat{font-family:Arial}.brand small{display:block;font:8px 'Press Start 2P',monospace;color:#e3c8f7;margin-top:8px}.wallet{display:flex;align-items:center;gap:10px}.wallet-chip,.top-button{border:2px solid #bd91e2;background:#4a3066;border-radius:12px;padding:10px 14px;box-shadow:0 4px #1b102a;font-weight:900}.top-button{background:#7a4d9b}.top-button:hover{filter:brightness(1.2)}
+.dashboard{width:min(1540px,98vw);margin:18px auto 36px;padding:0 14px;display:grid;grid-template-columns:178px minmax(460px,1fr) 300px;gap:18px;align-items:start}
+.left-column,.right-column{display:grid;gap:12px}.side-nav{display:grid;gap:9px}.nav{height:57px;border:2px solid #9b73bd;border-radius:14px;background:linear-gradient(#3d2857,#2b1d40);box-shadow:0 4px #150e22,inset 0 1px #c49aff66;display:flex;align-items:center;gap:12px;padding:8px 14px;font-weight:1000;font-size:13px;text-align:left}.nav span{font-size:23px;width:30px;text-align:center}.nav:hover,.nav.active{background:linear-gradient(#a65bd0,#70439d);border-color:#f0c5ff;box-shadow:0 0 18px #c47aff,0 4px #21132f}.tip-card{border:2px solid #a879ce;border-radius:15px;background:#302044;padding:12px;display:flex;gap:8px;align-items:center;box-shadow:0 5px 15px #0b0713}.tip-mascot{font-size:35px}.tip-card p{font-size:13px;line-height:1.35;margin:0}.tip-card b{color:#ffb9e6}
+.center-column{min-width:0}.room-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:10px}.room-tab{min-height:47px;padding:6px 5px;border:2px solid #9b73bd;border-radius:12px;background:#39254f;font-size:clamp(8px,.8vw,11px);font-weight:1000;box-shadow:0 3px #170e24}.room-tab.active,.room-tab:hover{background:#8c4db3;border-color:#efc6ff;box-shadow:0 0 14px #cb7cff}
+.scene-shell{position:relative;width:100%;aspect-ratio:640/420;border:5px solid #a875ce;border-radius:20px;overflow:hidden;background:#3a2852;box-shadow:0 9px 0 #291738,0 15px 28px #090510}.scene-shell canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}.scene-caption{position:absolute;top:10px;left:12px;background:#251633eF;border:2px solid #c18ce6;border-radius:8px;padding:7px 10px;font:9px 'Press Start 2P',monospace;pointer-events:none}.speech{position:absolute;top:20%;left:62%;background:#fff2df;color:#40234f;border:3px solid #4d3264;border-radius:14px;padding:10px 14px;font:10px 'Press Start 2P',monospace;box-shadow:3px 4px #170e24;pointer-events:none}.float-layer{position:absolute;inset:0;pointer-events:none}.float{position:absolute;font-size:24px;animation:float 1s forwards}@keyframes float{to{transform:translateY(-45px);opacity:0}}
+.pet-heading{display:flex;justify-content:space-between;align-items:center;margin:15px 2px 10px}.pet-heading small{font:8px 'Press Start 2P',monospace;color:#c7a7e3}.pet-heading h1{font:20px 'Press Start 2P',monospace;color:#ffd0ef;text-shadow:3px 3px #75418e;margin:8px 0}.level-pill{background:#68458a;border:2px solid #d5aaff;border-radius:9px;padding:8px 12px;font:10px 'Press Start 2P',monospace}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat-card{background:#352448;border:2px solid #8863a6;border-radius:11px;padding:9px 11px;box-shadow:0 4px #1b1028}.stat-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:1000;margin-bottom:6px}.bar{height:10px;border:1px solid #b79acb;background:#191123;border-radius:8px;overflow:hidden}.bar i{height:100%;display:block;border-radius:8px;background:linear-gradient(90deg,#60dfa8,#d4ef65)}.stat-card[data-stat=hunger] .bar i{background:linear-gradient(90deg,#ff9e63,#ffd25e)}.stat-card[data-stat=energy] .bar i{background:linear-gradient(90deg,#4dbaff,#91eaff)}.stat-card[data-stat=hygiene] .bar i{background:linear-gradient(90deg,#a977ff,#ef9ff2)}.stat-card[data-stat=health] .bar i{background:linear-gradient(90deg,#4bd68b,#c4f16b)}
+.quick-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.action{height:100px;border:3px solid #f2c7ff;border-radius:18px;box-shadow:0 6px #1b1028, inset 0 2px #ffffff77;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:1000;font-size:15px;text-shadow:2px 2px #281633}.action span{font-size:34px;filter:drop-shadow(2px 2px #281633)}.action:hover{transform:translateY(-2px);filter:brightness(1.13)}.action-feed{background:linear-gradient(#ffd65f,#e88b21)}.action-play{background:linear-gradient(#6fe5ff,#247dd2)}.action-clean{background:linear-gradient(#d9a0ff,#8744d0)}.action-rest{background:linear-gradient(#76d7ff,#4265d7)}.action-shop{background:linear-gradient(#ff9bd0,#d84698)}
+.panel{border:2px solid #9b72bd;border-radius:15px;background:linear-gradient(145deg,#3c2855,#291c3d);padding:12px 13px;box-shadow:0 5px 0 #180e25,0 9px 18px #090510}.panel h2{font:10px 'Press Start 2P',monospace;color:#f1caff;margin:0 0 11px}.profile-panel{display:flex;align-items:center;gap:12px;min-height:82px}.avatar{width:60px;height:60px;border-radius:13px;background:#62417c;border:2px solid #a87dd0;display:grid;place-items:center;font-size:34px}.profile-info{display:grid;gap:7px;min-width:0}.profile-info b{font:10px 'Press Start 2P',monospace}.profile-info span{font-size:12px;color:#d4bde8}.xp-track{height:9px;background:#1b1029;border:1px solid #a17abd;border-radius:8px;overflow:hidden}.xp-track i{display:block;height:100%;background:linear-gradient(90deg,#44cfff,#a68bff);width:0}.side-stats{display:grid;gap:8px}.side-stat{display:grid;grid-template-columns:24px 1fr 42px;gap:5px;align-items:center;font-size:12px;font-weight:900}.side-stat .bar{grid-column:2/4;height:8px}.side-stat strong{text-align:right}.journey-panel{text-align:center}.journey-panel h2{text-align:left}.journey-panel>strong{display:block;margin:5px 0 9px}.dayline{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day-dot{height:21px;border:2px solid #b18bc9;border-radius:5px;background:#20152f}.day-dot.done{background:#5cdb9a;border-color:#b2ffd0}.day-dot.current{background:#ffbf55;border-color:#fff0a9}.achievement-list{display:flex;gap:6px;flex-wrap:wrap}.achievement{padding:7px 8px;border-radius:8px;background:#50366c;font-size:11px;font-weight:900}.achievement.locked{opacity:.45}.guide-panel p,.high-scores{font-size:13px;line-height:1.4;margin:0;color:#f0e2fa}.high-scores{color:#cdb8e2}
+[hidden]{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#10091dcc;z-index:10;display:grid;place-items:center;padding:18px}.modal{width:min(760px,96vw);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#3c2855,#241832);border:3px solid #bd8be2;border-radius:20px;padding:18px;box-shadow:0 0 28px #c16cff77,0 12px 35px #090510}.modal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal h2{font:12px 'Press Start 2P',monospace;color:#ffd0f0;margin:0}.close-button{border:2px solid #d1a4ee;border-radius:9px;background:#704a8d;padding:8px 12px;font-weight:1000}.category-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.category-tabs button,.primary-button{border:2px solid #a77ac6;border-radius:9px;background:#4a3265;padding:8px 12px;font-weight:1000}.category-tabs button.active{background:#a95bc8;border-color:#ffd0f0}.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}.food-item{min-height:90px;border:2px solid #8e6bab;border-radius:12px;background:#3a2852;display:grid;place-items:center;padding:8px;touch-action:none;user-select:none}.food-item .emoji{font-size:30px}.food-item small{font-size:11px;font-weight:900}.modal-hint{font-size:13px;color:#ddc8ed;margin:13px 0 0}.shop-grid,.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}.shop-item,.game-choice{border:2px solid #8e6bab;border-radius:12px;background:#3a2852;padding:12px;display:grid;gap:7px;text-align:center}.shop-item .item-icon,.game-choice span{font-size:30px}.shop-item button{border:0;border-radius:8px;background:#8755ac;padding:7px;font-weight:1000}.active-game{width:min(440px,96vw);text-align:center}.active-game canvas{width:180px;height:320px;max-height:55vh;image-rendering:pixelated;border:3px solid #b88add;border-radius:10px;background:#211633;touch-action:none}.active-game header{margin-bottom:10px}.game-controls{margin-top:10px}.primary-button{background:#8d55b7}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff1dc;color:#352044;border:3px solid #a879ce;border-radius:12px;padding:11px 18px;font-weight:1000;z-index:20;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.dashboard{grid-template-columns:145px minmax(380px,1fr) 260px;gap:12px}.nav{font-size:11px;padding:7px}.room-tab{font-size:8px}.action{height:84px}.action span{font-size:28px}}
+@media(max-width:850px){.dashboard{grid-template-columns:1fr;max-width:720px}.left-column{order:2}.side-nav{grid-template-columns:repeat(4,1fr)}.nav{justify-content:center;flex-direction:column;height:65px;gap:2px;font-size:9px;padding:4px}.nav span{font-size:20px}.tip-card{display:none}.center-column{order:1}.right-column{order:3;grid-template-columns:1fr 1fr}.profile-panel{grid-column:span 2}.room-tabs{grid-template-columns:repeat(5,1fr)}.room-tab{font-size:7px}.scene-shell{border-width:3px}}
+@media(max-width:520px){.topbar{height:68px;padding:8px 10px}.brand-paw{font-size:28px}.brand strong{font-size:13px}.brand small{font-size:6px}.wallet{gap:5px}.wallet-chip,.top-button{padding:7px;font-size:10px}.dashboard{padding:0 8px;margin-top:10px}.room-tabs{gap:3px}.room-tab{font-size:0;min-height:37px}.room-tab:first-letter{font-size:17px}.stats-grid{gap:5px}.stat-card{padding:7px}.stat-top{font-size:11px}.quick-actions{gap:5px}.action{height:72px;font-size:10px;border-width:2px}.action span{font-size:23px}.right-column{gap:7px}.panel{padding:9px}.panel h2{font-size:8px}.side-stat{font-size:10px}.modal{padding:13px}.food-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Gameplay usability fixes: keep the room and Mochi visible while the food tray is open */
+#foodModal{pointer-events:none;background:transparent;display:block;padding:0;}
+#foodModal .tray-modal{pointer-events:auto;position:absolute;left:calc(50% - 520px);top:100px;width:min(210px,24vw);max-height:calc(100vh - 130px);padding:13px;background:rgba(39,25,57,.96);box-shadow:0 8px 30px #090510cc;border-width:2px;}
+#foodModal .tray-modal h2{font-size:10px}
+#foodModal .food-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#foodModal .food-item{min-height:70px;padding:5px;background:#4a3264;cursor:grab}
+#foodModal .food-item .emoji{font-size:25px}
+#foodModal .modal-hint{font-size:11px}
+@media(max-width:850px){#foodModal .tray-modal{left:8px;right:8px;top:76px;bottom:auto;width:min(360px,calc(100vw - 16px));max-height:30vh}#foodModal .food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#foodModal .tray-modal{left:8px;right:8px;top:74px;bottom:auto;width:calc(100vw - 16px);max-height:32vh}#foodModal .food-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* PixelPet reference-inspired dashboard */
+:root{--night:#1b1230;--panel:#302044;--panel2:#402a5d;--line:#b77be4;--pink:#ff8bd0;--lav:#c49aff}
+body{background:radial-gradient(ellipse at 48% 18%,#43265e 0,#251638 48%,#160e25 100%)}
+.topbar{height:88px;background:linear-gradient(90deg,#241434,#35204b 48%,#211432);border-bottom:3px solid #9d6ac1}
+.brand-paw{font-size:48px}.brand strong{font-size:clamp(17px,2.2vw,28px)}
+.dashboard{width:min(1640px,99vw);grid-template-columns:210px minmax(480px,1fr) 320px;gap:18px;margin-top:20px}
+.nav{height:62px;font-size:14px;border-radius:15px}
+.room-tabs{gap:8px}.room-tab{min-height:52px;font-size:clamp(8px,.85vw,12px)}
+.scene-shell{border-width:5px;border-radius:21px;aspect-ratio:640/420}
+.pet-heading{margin-top:18px}.stats-grid{gap:9px}
+.stat-card{padding:10px 12px}.quick-actions{gap:10px}.action{height:110px;border-radius:21px}
+.right-column{gap:13px}.panel{padding:14px 15px;border-radius:17px}
+.profile-panel{min-height:94px}.avatar{width:66px;height:66px}
+.games-strip{width:min(1640px,99vw);margin:18px auto 36px;padding:0 14px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:stretch}
+.games-strip-intro{border:2px solid #b17bd8;border-radius:18px;background:linear-gradient(145deg,#3d2858,#241632);padding:16px;box-shadow:0 5px 0 #160e22}
+.games-strip-intro h2{font:16px 'Press Start 2P',monospace;color:#f5d3ff;margin:5px 0 12px}
+.games-strip-intro p{font-size:14px;line-height:1.45;margin:0;color:#f7eafa}
+.featured-games{display:grid;grid-template-columns:repeat(8,minmax(75px,1fr));gap:8px}
+.featured-game{min-width:0;min-height:130px;border:2px solid #a87acb;border-radius:15px;background:linear-gradient(150deg,#4b3268,#251936);padding:7px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;box-shadow:0 5px 0 #160e22,inset 0 1px #fff5;transition:transform .15s,filter .15s}
+.featured-game:hover{transform:translateY(-4px);filter:brightness(1.2);border-color:#f3c7ff}
+.featured-art{height:80px;width:100%;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 50% 65%,#8b54bd,#26183f 72%);font-size:35px;position:relative;overflow:hidden}
+.featured-art b{position:absolute;font-size:30px;right:8px;bottom:2px;filter:drop-shadow(2px 2px #20102f)}
+.featured-game strong{font:9px 'Press Start 2P',monospace;text-align:center;color:#fff0de;line-height:1.5}
+.game-art-0 .featured-art{background:linear-gradient(#2b3767,#a75b78)}
+.game-art-1 .featured-art{background:linear-gradient(#233b70,#4a9b81)}
+.game-art-2 .featured-art{background:linear-gradient(#5a315d,#bf7047)}
+.game-art-3 .featured-art{background:linear-gradient(#213c60,#5c9b63)}
+.game-art-4 .featured-art{background:linear-gradient(#35245d,#6b4c9d)}
+.game-art-5 .featured-art{background:linear-gradient(#56365d,#ba7c4e)}
+.game-art-6 .featured-art{background:linear-gradient(#1e4e68,#55a7a1)}
+.game-art-7 .featured-art{background:linear-gradient(#4e315e,#bd7547)}
+#foodModal .tray-modal{left:clamp(12px,calc(50% - 680px),280px);top:auto;bottom:28px;width:min(390px,36vw);max-height:70vh}
+#foodModal .food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gem-chip{background:#453064}
+@media(max-width:1250px){.dashboard{grid-template-columns:165px minmax(390px,1fr) 275px}.games-strip{grid-template-columns:210px 1fr}.featured-games{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:850px){.dashboard{grid-template-columns:1fr}.games-strip{grid-template-columns:1fr}.featured-games{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.games-strip{padding:0 8px}.featured-games{grid-template-columns:repeat(4,minmax(0,1fr))}.featured-game{min-height:100px}.featured-art{height:58px}.featured-game strong{font-size:7px}.gem-chip{display:none}#foodModal .tray-modal{left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:42vh}}
+
+/* Final polish: pixel-art room backdrop, pet-first interaction and clear touch targets. */
+.scene-shell{background:#261538;isolation:isolate}
+.scene-shell canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.avatar{overflow:hidden;padding:2px;background:linear-gradient(145deg,#8d5db0,#4c326d)}
+.avatar img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.food-item{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.food-item:active{cursor:grabbing;transform:scale(.97);border-color:#ffc5ed}
+#foodModal{z-index:8}
+#foodModal .tray-modal{z-index:9;box-shadow:0 0 24px #c875ff55,0 10px 30px #090510dd}
+#foodModal .food-item{min-height:76px}
+.active-game{width:min(500px,96vw)}
+.active-game canvas{width:min(270px,72vw);height:auto;aspect-ratio:180/320;max-height:62vh}
+.game-choice{min-height:112px;transition:transform .12s,border-color .12s}
+.game-choice:hover{transform:translateY(-3px);border-color:#f5caff}
+.featured-art{border:1px solid #ffffff35;box-shadow:inset 0 0 18px #ffffff18}
+.featured-art b{font-size:34px;text-shadow:2px 2px #241432}
+@media(min-width:1251px){.featured-game{min-height:138px}.featured-art{height:88px}}
+@media(max-width:850px){#foodModal .tray-modal{max-height:36vh}.active-game canvas{width:min(240px,68vw)}}
+
+.featured-pet{position:absolute;right:4px;bottom:-3px;width:58px;height:56px;background-image:url("../assets/mochi-sprites.png");background-size:400% 400%;background-position:33.333% 0;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 3px #1b102a)}
+
+/* Arawkopotchi final mobile/PWA polish */
+.brand strong{font-size:clamp(12px,1.55vw,21px);white-space:nowrap}
+.brand small{font-size:7px;letter-spacing:.15px}
+.avatar{position:relative;overflow:hidden;isolation:isolate}
+.avatar img{position:absolute;left:0;top:0;width:400%;height:400%;max-width:none;object-fit:fill;image-rendering:pixelated;image-rendering:crisp-edges}
+#installBtn[hidden]{display:none!important}
+button,.food-item{ -webkit-tap-highlight-color:transparent }
+@media(max-width:850px){
+  .dashboard{width:100%;padding:0 10px;gap:12px}
+  .center-column{min-width:0}
+  .scene-shell{width:100%;aspect-ratio:640/420}
+  .scene-shell canvas{touch-action:none}
+  .room-tabs{display:flex;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 8px}
+  .room-tab{flex:0 0 auto;min-width:112px;min-height:44px;font-size:9px}
+  .side-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .nav{min-width:0;height:66px;justify-content:center;flex-direction:column;gap:2px;font-size:9px;padding:4px}
+  .nav span{width:auto;font-size:20px}
+  .right-column{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-panel{grid-column:1/-1}
+  .games-strip{margin:12px 8px 24px}
+}
+@media(max-width:600px){
+  .topbar{height:auto;min-height:68px;padding:8px 10px;gap:8px}
+  .brand{gap:6px;min-width:0}
+  .brand-paw{font-size:25px}
+  .brand strong{font-size:11px}
+  .brand-cat{display:none}
+  .brand small{font-size:5px;margin-top:5px}
+  .wallet{gap:4px;flex-wrap:nowrap}
+  .wallet-chip,.top-button{padding:6px 7px;font-size:9px;border-radius:9px;white-space:nowrap}
+  .dashboard{margin-top:8px;padding:0 8px}
+  .scene-shell{border-width:3px;border-radius:13px}
+  .scene-caption{font-size:7px;padding:5px 7px}
+  .pet-heading h1{font-size:15px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .stat-card{min-width:0;padding:7px}
+  .stat-top{font-size:10px}
+  .quick-actions{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .action{height:72px;min-width:0;font-size:9px;border-radius:12px}
+  .action span{font-size:22px}
+  .right-column{gap:7px}
+  .panel{min-width:0;padding:8px}
+  .panel h2{font-size:7px;line-height:1.5}
+  .profile-panel{min-height:70px}
+  .avatar{width:52px;height:52px;flex:0 0 52px}
+  .profile-info b{font-size:8px}
+  .profile-info span{font-size:10px}
+  .side-stat{grid-template-columns:18px 1fr 34px;font-size:9px}
+  .day-dot{height:16px}
+  .achievement{font-size:9px;padding:5px}
+  .guide-panel p,.high-scores{font-size:11px}
+  .games-strip{padding:0 4px}
+  .games-strip-intro h2{font-size:11px}
+  .games-strip-intro p{font-size:11px}
+  .featured-games{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .featured-game{min-width:0;min-height:90px;padding:5px}
+  .featured-art{height:52px}
+  .featured-game strong{font-size:6px}
+  #foodModal .tray-modal{left:8px;right:8px;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:auto;max-height:43dvh;padding:11px;border-radius:16px}
+  #foodModal .food-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #foodModal .food-item{min-height:66px;padding:4px}
+  #foodModal .food-item .emoji{font-size:23px}
+  #foodModal .food-item small{font-size:9px}
+  #foodModal .modal-hint{font-size:10px;margin-top:8px}
+  .modal-backdrop:not(#foodModal){padding:8px}
+  .modal{width:100%;max-height:90dvh;padding:12px}
+  .modal h2{font-size:9px}
+  .active-game canvas{width:min(230px,65vw);max-height:52dvh}
+}
+@media(max-width:380px){
+  .brand-paw{display:none}
+  .brand strong{font-size:10px}
+  .wallet-chip{font-size:8px;padding:5px}
+  .top-button{font-size:8px;padding:5px}
+  .nav{font-size:8px}
+  .room-tab{min-width:100px}
+  .featured-art{height:44px}
+  #foodModal .food-item{min-height:58px}
+}
+
+/* Final animation polish: prevent accidental scrolling while dragging the pet/food. */
+#gameCanvas,#miniCanvas,.scene-shell canvas{touch-action:none}
+#gameCanvas{display:block}
+.food-item{touch-action:none;user-select:none;-webkit-user-select:none}
+.float{will-change:transform,opacity;animation:floatUp .95s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(.8);opacity:0}18%{opacity:1}100%{transform:translateY(-38px) scale(1.12);opacity:0}}
+button,.nav,.room-tab,.action,.game-choice,.featured-game{transition:transform .14s ease,filter .14s ease,box-shadow .18s ease}
+button:active,.nav:active,.room-tab:active,.action:active,.game-choice:active,.featured-game:active{transform:translateY(2px) scale(.985)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* ---- v2 fixes and polish ---------------------------------------------------------------- */
+/* The canvases now render at device resolution, so they must NOT be resampled with nearest-neighbour. */
+.scene-shell canvas,.active-game canvas{image-rendering:auto}
+.topbar{padding-top:max(10px,env(safe-area-inset-top))}
+.toast{bottom:max(20px,env(safe-area-inset-bottom));max-width:min(92vw,520px);text-align:center}
+.food-item:focus-visible,.achievement.more:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.achievement.more{border:2px solid #b18bc9;background:#6d4a8e;color:inherit;cursor:pointer;font-family:inherit}
+.achievement.more:hover{filter:brightness(1.2)}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.award{border:2px solid #8e6bab;border-radius:12px;background:#3a2852;padding:12px;display:grid;gap:6px;text-align:center;justify-items:center}
+.award-icon{font-size:30px}.award small{font-size:12px;color:#d9c6ea;line-height:1.35}
+.award.unlocked{border-color:#75e8a8;background:linear-gradient(145deg,#365a55,#2b3f4a)}
+.award.locked{opacity:.6}
+.modal-backdrop:not(#foodModal){overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){.featured-game:hover,.game-choice:hover{transform:none}}

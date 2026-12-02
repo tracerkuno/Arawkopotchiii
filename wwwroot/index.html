@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Adopt Mochi, a pixel pet. Feed, wash, play and care for it over a seven-day journey.">
+  <meta name="theme-color" content="#211338">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arawkopotchi">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/arawkopotchi-192.png">
+  <title>Arawkopotchi — Tamagotchi-style Pet Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript><p style="padding:24px;color:#fff">Arawkopotchi needs JavaScript. Please enable it to meet Mochi.</p></noscript>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-paw">✿</span><div><strong>Arawkopotchi <span class="brand-cat">🐱</span></strong><small>TAMAGOTCHI-STYLE PET GAME</small></div></div>
+    <div class="wallet">
+      <span class="wallet-chip">🪙 <b id="coins">125</b></span><span class="wallet-chip gem-chip">💎 <b>75</b></span>
+      <button id="installBtn" class="top-button" hidden>⬇ INSTALL</button>
+      <button id="dailyBtn" class="top-button">🎁 DAILY +50</button>
+      <button id="muteBtn" class="top-button" aria-label="Mute sounds" aria-pressed="false">♫</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <aside class="left-column">
+      <nav class="side-nav">
+        <button class="nav active" data-room="living"><span>⌂</span> HOME</button>
+        <button class="nav" data-room="kitchen"><span>🍎</span> FEED</button>
+        <button class="nav" data-room="bedroom"><span>🛏️</span> SLEEP</button>
+        <button class="nav" data-room="bathroom"><span>🚿</span> BATH</button>
+        <button class="nav" data-room="arcade"><span>🎮</span> GAMES</button>
+        <button class="nav" data-room="shop"><span>🛒</span> SHOP</button>
+        <button class="nav" data-room="wardrobe"><span>🎒</span> INVENTORY</button>
+        <button class="nav" data-room="achievements"><span>🏆</span> AWARDS</button>
+      </nav>
+      <div class="tip-card"><div class="tip-mascot">🐱</div><p><b>TIP!</b><br>Keep Mochi's stats high to stay healthy and happy!</p></div>
+    </aside>
+
+    <section class="center-column">
+      <div class="room-tabs">
+        <button data-room="living" class="room-tab active">🛋️ LIVING ROOM</button>
+        <button data-room="kitchen" class="room-tab">🍴 KITCHEN</button>
+        <button data-room="bedroom" class="room-tab">🛏️ BEDROOM</button>
+        <button data-room="bathroom" class="room-tab">🚿 BATHROOM</button>
+        <button data-room="arcade" class="room-tab">🎮 ARCADE</button>
+      </div>
+      <div class="scene-shell">
+        <canvas id="gameCanvas" width="640" height="420" aria-label="Arawkopotchi room. Tap Mochi to pet it, or use the room controls."></canvas>
+        <div class="scene-caption" id="roomLabel">LIVING ROOM</div>
+        <div id="speech" class="speech" hidden></div>
+        <div id="floatLayer" class="float-layer"></div>
+      </div>
+      <div class="pet-heading"><div><small>YOUR LITTLE FRIEND</small><h1 id="petName">Mochi</h1></div><span class="level-pill" id="level">LV. 1</span></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="quick-actions">
+        <button class="action action-feed" data-action="feed"><span>🍲</span>FEED</button>
+        <button class="action action-play" data-action="games"><span>🎮</span>PLAY</button>
+        <button class="action action-clean" data-action="bath"><span>🚿</span>CLEAN</button>
+        <button class="action action-rest" data-action="sleep"><span>🛏️</span>REST</button>
+        <button class="action action-shop" data-action="shop"><span>🏪</span>SHOP</button>
+      </div>
+    </section>
+
+    <aside class="right-column">
+      <section class="panel profile-panel">
+        <div class="avatar" id="avatar">🐱</div>
+        <div class="profile-info"><b id="profileName">MOCHI</b><span id="xpText">LV. 1 · 0/100 XP</span><div class="xp-track"><i id="xpBar"></i></div></div>
+      </section>
+      <section class="panel"><h2>💖 STATS</h2><div id="sideStats" class="side-stats"></div></section>
+      <section class="panel journey-panel"><h2>📅 DAY JOURNEY</h2><strong id="dayText">Day 1 of 7</strong><div id="dayline" class="dayline"></div></section>
+      <section class="panel"><h2>🏆 ACHIEVEMENTS</h2><div id="achievements" class="achievement-list"></div></section>
+      <section class="panel guide-panel"><h2>💡 ROOM GUIDE</h2><p id="roomHint">Tap Mochi to make it giggle. Drag across Mochi to give it a pat!</p></section>
+      <section class="panel"><h2>⭐ HIGH SCORES</h2><div id="highScores" class="high-scores">Play a game to set a record.</div></section>
+    </aside>
+  </main>
+  <section class="games-strip">
+    <div class="games-strip-intro"><h2>🎮 GAMES</h2><p>Play fun mini-games with Mochi to earn coins, XP, and rewards!</p></div>
+    <div id="featuredGames" class="featured-games"></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="foodModal" hidden>
+  <section role="dialog" aria-label="Food Tray" class="modal tray-modal">
+    <header><h2>🍓 FOOD TRAY</h2><button class="close-button" aria-label="Close" data-close="foodModal">✕</button></header>
+    <div id="foodCategories" class="category-tabs"></div>
+    <div id="foodItems" class="food-grid"></div>
+    <p class="modal-hint">Drag a snack onto Mochi's mouth, or press Enter on a snack.</p>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="shopModal" hidden>
+  <section role="dialog" aria-label="Shop" class="modal"><header><h2>🛍️ SHOP & WARDROBE</h2><button class="close-button" aria-label="Close" data-close="shopModal">✕</button></header><div id="shopItems" class="shop-grid"></div></section>
+</div>
+
+<div class="modal-backdrop" id="gamesModal" hidden>
+  <section role="dialog" aria-label="Arcade" class="modal games-modal"><header><h2>🕹️ ARCADE</h2><button class="close-button" aria-label="Close" data-close="gamesModal">✕</button></header><div id="gameChoices" class="game-grid"></div></section>
+</div>
+
+<div class="modal-backdrop" id="gameModal" hidden>
+  <section role="dialog" aria-label="Mini Game" class="modal active-game"><header><h2 id="gameTitle">MINI GAME</h2><button class="close-button" aria-label="Close" data-close="gameModal">✕</button></header><canvas id="miniCanvas" width="180" height="320"></canvas><p class="modal-hint" id="gameHint">Use the mouse or touch to play.</p><div class="game-controls"><button id="retryGame" class="primary-button">↻ RETRY</button></div></section>
+</div>
+
+<div class="modal-backdrop" id="awardsModal" hidden>
+  <section role="dialog" aria-label="Awards" class="modal"><header><h2>🏆 AWARDS</h2><button class="close-button" aria-label="Close" data-close="awardsModal">✕</button></header><div id="awardsGrid" class="awards-grid"></div></section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
